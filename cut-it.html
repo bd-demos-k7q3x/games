@@ -169,7 +169,7 @@ function addFloat(t,x,y,c,s){ G.floats.push({text:t,x:x,y:y,life:0.9,max:0.9,col
 
 /* ---------- spawn ---------- */
 function spawn(){
-  var size=Math.min(W*0.075,34);
+  var size=Math.min(W*0.066,30);
   var bombChance=Math.min(0.12+G.score*0.006,0.26);
   var isBomb=Math.random()<bombChance;
   var x=W*(0.12+Math.random()*0.76);
@@ -309,8 +309,8 @@ function update(dt){
     G.spawnT-=dt;
     if(G.spawnT<=0){
       spawn();
-      if(G.score>4 && Math.random()<0.35) spawn();
-      G.spawnT=Math.max(0.45,1.15-G.score*0.02)*(0.75+Math.random()*0.6);
+      if(Math.random()<(G.score>4?0.45:0.55)) spawn();
+      G.spawnT=Math.max(0.42,1.05-G.score*0.018)*(0.8+Math.random()*0.5);
     }
     for(var i=G.objs.length-1;i>=0;i--){
       var o=G.objs[i];
@@ -368,12 +368,12 @@ function drawBg(){
   rg.addColorStop(0,'rgba(255,140,60,0.16)'); rg.addColorStop(1,'rgba(255,140,60,0)');
   ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
   // faint beams
-  ctx.save(); ctx.globalAlpha=0.05; ctx.fillStyle='#ffd7a8';
-  for(var i=0;i<5;i++){
-    var x=W*(0.1+i*0.2);
-    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+W*0.08,H); ctx.lineTo(x+W*0.16,H); ctx.lineTo(x+W*0.08,0);
-    ctx.closePath(); ctx.fill();
-  }
+  ctx.save();
+  var beam=ctx.createRadialGradient(W*0.5,-H*0.1,10,W*0.5,-H*0.1,H*1.1);
+  beam.addColorStop(0,'rgba(255,190,120,0.16)');
+  beam.addColorStop(0.45,'rgba(255,150,90,0.06)');
+  beam.addColorStop(1,'rgba(255,150,90,0)');
+  ctx.fillStyle=beam; ctx.fillRect(0,0,W,H);
   ctx.restore();
 }
 function drawObj(o){
